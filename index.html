@@ -1,0 +1,91 @@
+
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>أمان | Aman</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+  <header>
+    <h2>🛡️ أمان</h2>
+    <button onclick="toggleMenu()">☰</button>
+  </header>
+
+  <nav id="nav">
+    <button onclick="showPage('home')">الرئيسية</button>
+    <button onclick="showPage('links')">فحص الروابط</button>
+    <button onclick="showPage('messages')">فحص الرسائل</button>
+    <button onclick="showPage('quiz')">اختبر معلوماتك</button>
+  </nav>
+
+  <main>
+
+    <section id="home" class="page active">
+      <h1>مرحباً بك في أمان 🛡️</h1>
+      <h3>حمايتك الرقمية تبدأ من هنا</h3>
+      <p>
+        أمان منصة توعوية تساعدك على اكتشاف
+        العلامات التحذيرية للروابط والرسائل المشبوهة.
+      </p>
+
+      <button onclick="showPage('links')">ابدأ فحص الروابط</button>
+      <button onclick="showPage('messages')">افحص رسالة</button>
+    </section>
+
+    <section id="links" class="page">
+      <h2>🔗 فحص الروابط</h2>
+      <p>أدخل الرابط الذي تريد فحصه:</p>
+
+      <input
+        type="text"
+        id="urlInput"
+        placeholder="https://example.com"
+      >
+
+      <button onclick="checkLink()">افحص الرابط</button>
+
+      <div id="linkResult" class="result"></div>
+    </section>
+
+    <section id="messages" class="page">
+      <h2>📩 فحص الرسائل</h2>
+      <p>انسخ الرسالة التي تريد تحليلها:</p>
+
+      <textarea
+        id="messageInput"
+        placeholder="اكتب الرسالة هنا..."
+      ></textarea>
+
+      <button onclick="checkMessage()">حلل الرسالة</button>
+
+      <div id="messageResult" class="result"></div>
+    </section>
+
+    <section id="quiz" class="page">
+      <h2>🧠 اختبر معلوماتك</h2>
+
+      <p>
+        هل من الآمن مشاركة رمز التحقق OTP مع شخص يطلبه عبر الهاتف؟
+      </p>
+
+      <button onclick="answerQuiz(1)">لا، غير آمن</button>
+      <button onclick="answerQuiz(0)">نعم، آمن</button>
+
+      <div id="quizResult" class="result"></div>
+    </section>
+
+  </main>
+
+  <footer>
+    <p>أمان Aman © 2026</p>
+    <p>معاً نحو إنترنت أكثر أماناً 🔐</p>
+  </footer>
+
+  <script src="app.js"></script>
+
+</body>
+</html>
